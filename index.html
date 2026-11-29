@@ -1,27 +1,87 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Product CRUD</title>
-  <link rel="stylesheet" type="text/css" href="style.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Product CRUD</h1>
+  <header>
+    <h1>Product CRUD</h1>
+    <p>Cadastro de produtos com Node.js + Supabase</p>
+  </header>
 
-  <form id="add-product-form">
-    <h2>Add Product</h2>
-    <label for="name">Name:</label>
-    <input type="text" id="name" name="name" required>
-    <label for="price">Price:</label>
-    <input type="number" id="price" name="price" required step="0.01">
-    <button type="submit">Add</button>
-  </form>
+  <main>
+    <!-- Cadastro (melhoria 1: campo descrição) -->
+    <section class="card">
+      <h2>Adicionar produto</h2>
+      <form id="add-product-form">
+        <label for="name">Nome</label>
+        <input type="text" id="name" name="name" required>
 
-  <ul id="products"></ul>
+        <label for="description">Descrição</label>
+        <input type="text" id="description" name="description">
+
+        <label for="price">Preço</label>
+        <input type="number" id="price" name="price" required step="0.01" min="0">
+
+        <button type="submit">Adicionar</button>
+      </form>
+    </section>
+
+    <!-- Consulta por ID (melhoria 3) -->
+    <section class="card">
+      <h2>Consultar por ID</h2>
+      <form id="search-product-form">
+        <label for="search-id">ID do produto</label>
+        <input type="number" id="search-id" name="search-id" required min="1">
+        <button type="submit">Buscar</button>
+      </form>
+      <div id="search-result"></div>
+    </section>
+
+    <!-- Atualização (melhoria 2: update) -->
+    <section class="card" id="update-section" hidden>
+      <h2>Editar produto</h2>
+      <form id="update-product-form">
+        <label for="update-id">ID</label>
+        <input type="number" id="update-id" name="update-id" readonly>
+
+        <label for="update-name">Nome</label>
+        <input type="text" id="update-name" name="update-name" required>
+
+        <label for="update-description">Descrição</label>
+        <input type="text" id="update-description" name="update-description">
+
+        <label for="update-price">Preço</label>
+        <input type="number" id="update-price" name="update-price" required step="0.01" min="0">
+
+        <div class="actions">
+          <button type="submit">Salvar alterações</button>
+          <button type="button" id="cancel-update" class="secondary">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Lista de produtos -->
+    <section class="card wide">
+      <h2>Produtos cadastrados</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Descrição</th>
+            <th>Preço</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="products"></tbody>
+      </table>
+    </section>
+  </main>
 
   <script src="app.js"></script>
-  <script>
-    // Call fetchProducts() when the page loads
-    window.addEventListener('load', fetchProducts);
-  </script>
 </body>
 </html>
