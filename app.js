@@ -1,5 +1,5 @@
 // Endereço do back-end. No deploy, troque localhost pelo IP público da VM do back.
-const API_URL = 'http://54.210.10.20:3000';
+const API_URL = 'http://35.172.193.98:3000';
 
 const productList = document.querySelector('#products');
 const addProductForm = document.querySelector('#add-product-form');
